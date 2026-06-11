@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Técnico — Hermes Agent</title>
+<style>
+@page { size: A4; margin: 18mm 16mm 22mm 16mm; }
+@media print {
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  .section { page-break-inside: avoid; margin-bottom: 12px; }
+  table { page-break-inside: avoid; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 10.5pt; line-height: 1.6; color: #1a1a2e;
+  background: #fff;
+}
+.page { width: 100%; max-width: 210mm; margin: 0 auto; padding: 0; }
+.cover {
+  text-align: center; padding: 80px 40px 60px;
+  background: #0f3460; color: #fff; border-radius: 0;
+}
+.cover h1 { font-size: 32pt; font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+.cover .subtitle { font-size: 14pt; opacity: 0.9; margin-bottom: 40px; }
+.cover .meta { font-size: 11pt; opacity: 0.8; line-height: 2; }
+.cover .badge {
+  display: inline-block; background: #e94560; color: #fff;
+  padding: 6px 18px; border-radius: 20px; font-size: 9pt;
+  font-weight: 600; margin-top: 30px; letter-spacing: 1px;
+}
+.toc { padding: 30px 0; }
+.toc h2 { font-size: 18pt; color: #0f3460; border-bottom: 3px solid #0f3460; padding-bottom: 8px; margin-bottom: 20px; }
+.toc ul { list-style: none; }
+.toc li { padding: 5px 0; font-size: 10.5pt; }
+.toc .num { display: inline-block; width: 30px; font-weight: 700; color: #0f3460; }
+.toc .sub { padding-left: 35px; font-size: 10pt; color: #444; }
+
+.section { margin-bottom: 28px; }
+h2 {
+  font-size: 16pt; color: #0f3460; border-left: 5px solid #e94560;
+  padding-left: 12px; margin: 28px 0 14px 0;
+}
+h3 {
+  font-size: 12pt; color: #16213e; margin: 18px 0 10px 0;
+  border-bottom: 1px solid #ddd; padding-bottom: 4px;
+}
+h4 { font-size: 11pt; color: #0f3460; margin: 14px 0 8px; }
+p { margin-bottom: 10px; text-align: justify; }
+ul, ol { margin: 8px 0 12px 22px; }
+li { margin-bottom: 4px; }
+
+table {
+  width: 100%; border-collapse: collapse; margin: 12px 0;
+  font-size: 9.5pt; background: #fff;
+}
+th {
+  background: #0f3460; color: #fff; padding: 8px 10px;
+  text-align: left; font-weight: 600;
+}
+td { padding: 7px 10px; border-bottom: 1px solid #e0e0e0; vertical-align: top; }
+tr:nth-child(even) { background: #f8f9fa; }
+
+code {
+  font-family: "Consolas", "Monaco", monospace;
+  background: #f1f3f4; padding: 2px 6px; border-radius: 3px;
+  font-size: 9.5pt; color: #c7254e;
+}
+pre {
+  background: #1e1e2f; color: #e4e4e4; padding: 14px 16px;
+  border-radius: 6px; overflow-x: auto; font-size: 9pt;
+  line-height: 1.5; margin: 10px 0;
+}
+pre code { background: none; color: inherit; padding: 0; font-size: inherit; }
+
+.highlight {
+  background: #fff3cd; border-left: 4px solid #ffc107;
+  padding: 10px 14px; margin: 10px 0; border-radius: 0 4px 4px 0;
+}
+.tip {
+  background: #d1ecf1; border-left: 4px solid #17a2b8;
+  padding: 10px 14px; margin: 10px 0; border-radius: 0 4px 4px 0;
+}
+.danger {
+  background: #f8d7da; border-left: 4px solid #dc3545;
+  padding: 10px 14px; margin: 10px 0; border-radius: 0 4px 4px 0;
+}
+
+.diagram {
+  background: #f8f9fa; border: 1px solid #dee2e6;
+  padding: 16px; border-radius: 6px; font-family: monospace;
+  font-size: 9pt; line-height: 1.5; overflow-x: auto; margin: 12px 0;
+  color: #333;
+}
+
+.footer-note {
+  text-align: center; font-size: 8pt; color: #888;
+  margin-top: 40px; padding-top: 10px; border-top: 1px solid #ddd;
+}
+
+.two-col { display: flex; gap: 20px; }
+.two-col > div { flex: 1; }
+
+.version-badge {
+  display: inline-block; background: #28a745; color: #fff;
+  font-size: 8pt; padding: 2px 8px; border-radius: 10px;
+  margin-left: 6px; vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+<!-- CAPA -->
+<div class="cover">
+  <h1>Hermes Agent</h1>
+  <div class="subtitle">Manual Técnico Completo</div>
+  <div class="meta">
+    <strong>Versão:</strong> 2.1.0 &nbsp;|&nbsp;
+    <strong>Atualização:</strong> Junho de 2026 &nbsp;|&nbsp;
+    <strong>Status:</strong> Stable Release
+  </div>
+  <div class="meta" style="margin-top:16px;">
+    Documentação técnica para implantação, configuração,<br>
+    customização e operação do assistente de IA local.
+  </div>
+  <div class="badge">DOCUMENTAÇÃO OFICIAL</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- SUMÁRIO -->
+<div class="toc">
+  <h2>Sumário Executivo</h2>
+  <ul>
+    <li><span class="num">1.</span>Visão Geral do Sistema</li>
+    <li><span class="num">2.</span>Arquitetura e Componentes</li>
+    <li><span class="num">3.</span>Requisitos de Sistema</li>
+    <li><span class="num">4.</span>Instalação e Configuração</li>
+    <li><span class="num">5.</span>Interface e Elementos Visuais</li>
+    <li><span class="num">6.</span>Agentes e Personas</li>
+    <li><span class="num">7.</span>Integração com Ollama</li>
+    <li><span class="num">8.</span>Modelos GGUF e Quantização</li>
+    <li><span class="num">9.</span>Workflows e Automação</li>
+    <li><span class="num">10.</span>APIs e Integrações Externas</li>
+    <li><span class="num">11.</span>Segurança e Acesso</li>
+    <li><span class="num">12.</span>Monitoramento e Logs</li>
+    <li><span class="num">13.</span>Backup e Recuperação</li>
+    <li><span class="num">14.</span>Troubleshooting</li>
+    <li><span class="num">15.</span>Apêndices</li>
+  </ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 1 -->
+<h2>1. Visão Geral do Sistema</h2>
+
+<div class="section">
+<h3>1.1 O que é o Hermes Agent</h3>
+<p>O <strong>Hermes Agent</strong> é uma plataforma de orquestração de agentes de Inteligência Artificial que opera 100% em ambiente local, sem dependência de APIs externas ou conexão com a internet. O sistema permite criar, configurar e gerenciar múltiplos agentes de IA com personalidades, conhecimentos e capacidades distintas.</p>
+
+<h3>1.2 Principais Características</h3>
+<table>
+  <tr><th>Característica</th><th>Descrição</th></tr>
+  <tr><td>Execução Local</td><td>Todo processamento ocorre na máquina do usuário via Ollama</td></tr>
+  <tr><td>Privacidade Total</td><td>Nenhum dado é enviado para servidores externos</td></tr>
+  <tr><td>Múltiplos Agentes</td><td>Suporte a dezenas de agentes simultâneos</td></tr>
+  <tr><td>Personas Customizáveis</td><td>Cada agente possui voz, tom e conhecimento únicos</td></tr>
+  <tr><td>Workflows</td><td>Automação de tarefas com gatilhos e condições</td></tr>
+  <tr><td>Memória Contextual</td><td>Conversas mantêm contexto entre interações</td></tr>
+  <tr><td>Plugins</td><td>Extensão de funcionalidades via sistema de plugins</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>1.3 Fluxo de Operação Básico</h3>
+<div class="diagram">
+┌─────────────┐     ┌─────────────┐     ┌─────────────────┐     ┌─────────────┐
+│   Usuário   │────▶│   Interface │────▶│  Hermes Agent   │────▶│   Ollama    │
+│  (Prompt)   │     │   (Web UI)  │     │  (Orquestrador) │     │  (Modelo)   │
+└─────────────┘     └─────────────┘     └─────────────────┘     └─────────────┘
+                                              │
+                                              ▼
+                                        ┌─────────────┐
+                                        │   Memória   │
+                                        │  (SQLite)   │
+                                        └─────────────┘
+</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 2 -->
+<h2>2. Arquitetura e Componentes</h2>
+
+<div class="section">
+<h3>2.1 Diagrama de Arquitetura</h3>
+<div class="diagram">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           HERMES AGENT — ARQUITETURA                        │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐    │
+│  │  Interface  │  │   API REST  │  │  WebSocket  │  │   File System   │    │
+│  │   Web UI    │  │   Server    │  │   Server    │  │     Watcher     │    │
+│  └──────┬──────┘  └──────┬──────┘  └──────┬──────┘  └────────┬────────┘    │
+│         │                │                │                  │             │
+│         └────────────────┴────────────────┘                  │             │
+│                          │                                   │             │
+│                          ▼                                   ▼             │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                      CORE ENGINE (Node.js/Python)                   │   │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐           │   │
+│  │  │  Router  │  │ Context  │  │  Memory  │  │  Plugin  │           │   │
+│  │  │  Engine  │  │ Manager  │  │  Manager │  │  Manager │           │   │
+│  │  └────┬─────┘  └────┬─────┘  └────┬─────┘  └────┬─────┘           │   │
+│  │       └─────────────┴─────────────┴─────────────┘                 │   │
+│  │                          │                                        │   │
+│  │                          ▼                                        │   │
+│  │              ┌─────────────────────────┐                         │   │
+│  │              │    Agent Orchestrator   │                         │   │
+│  │              └────────────┬────────────┘                         │   │
+│  │                           │                                      │   │
+│  └───────────────────────────┼──────────────────────────────────────┘   │
+│                              │                                            │
+│                              ▼                                            │
+│  ┌─────────────────────────────────────────────────────────────────────┐  │
+│  │                         OLLAMA LAYER                                │  │
+│  │  ┌──────────┐  ┌──────────┐  ┌──────────┐  ┌──────────┐            │  │
+│  │  │  Modelo  │  │  Modelo  │  │  Modelo  │  │  Modelo  │            │  │
+│  │  │  GGUF 1  │  │  GGUF 2  │  │  GGUF 3  │  │  GGUF N  │            │  │
+│  │  └──────────┘  └──────────┘  └──────────┘  └──────────┘            │  │
+│  └─────────────────────────────────────────────────────────────────────┘  │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</div>
+</div>
+
+<div class="section">
+<h3>2.2 Componentes Principais</h3>
+<table>
+  <tr><th>Componente</th><th>Função</th><th>Tecnologia</th></tr>
+  <tr><td>Web UI</td><td>Interface gráfica do usuário</td><td>React / Vue.js</td></tr>
+  <tr><td>API REST</td><td>Comunicação HTTP síncrona</td><td>Express.js / FastAPI</td></tr>
+  <tr><td>WebSocket</td><td>Comunicação em tempo real</td><td>Socket.io</td></tr>
+  <tr><td>Router Engine</td><td>Direciona prompts ao agente correto</td><td>Node.js</td></tr>
+  <tr><td>Context Manager</td><td>Gerencia contexto de conversas</td><td>Node.js</td></tr>
+  <tr><td>Memory Manager</td><td>Persistência de conversas e memória</td><td>SQLite</td></tr>
+  <tr><td>Plugin Manager</td><td>Carrega e executa extensões</td><td>Node.js</td></tr>
+  <tr><td>Ollama Client</td><td>Comunicação com Ollama</td><td>HTTP API</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>2.3 Camada de Dados</h3>
+<p>O Hermes Agent utiliza <strong>SQLite</strong> como banco de dados principal para:</p>
+<ul>
+  <li><strong>Conversas</strong> — histórico completo de mensagens por agente</li>
+  <li><strong>Memória de curto prazo</strong> — contexto ativo da sessão atual</li>
+  <li><strong>Memória de longo prazo</strong> — fatos e preferências do usuário</li>
+  <li><strong>Configurações</strong> — preferências do sistema e perfis de agentes</li>
+  <li><strong>Workflows</strong> — definições de automações</li>
+  <li><strong>Logs</strong> — registro de eventos do sistema</li>
+</ul>
+<div class="diagram">
+┌─────────────────────────────────────────┐
+│           hermes_agent.db               │
+├─────────────────────────────────────────┤
+│  conversations                          │
+│  ├── id, agent_id, user_message         │
+│  ├── assistant_message, timestamp       │
+│  └── context_id, tokens_used            │
+│                                         │
+│  memory_short_term                      │
+│  ├── id, agent_id, content              │
+│  └── priority, created_at, expires_at   │
+│                                         │
+│  memory_long_term                       │
+│  ├── id, agent_id, fact_key             │
+│  ├── fact_value, confidence             │
+│  └── last_accessed, access_count        │
+│                                         │
+│  agents                                 │
+│  ├── id, name, description              │
+│  ├── system_prompt, model_id            │
+│  └── temperature, max_tokens            │
+│                                         │
+│  workflows                              │
+│  ├── id, name, trigger_type             │
+│  ├── conditions, actions                │
+│  └── enabled, last_run                  │
+│                                         │
+│  system_logs                            │
+│  ├── id, level, message                 │
+│  ├── component, timestamp               │
+│  └── stack_trace                        │
+└─────────────────────────────────────────┘
+</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 3 -->
+<h2>3. Requisitos de Sistema</h2>
+
+<div class="section">
+<h3>3.1 Requisitos Mínimos</h3>
+<table>
+  <tr><th>Recurso</th><th>Requisito Mínimo</th><th>Recomendado</th></tr>
+  <tr><td>SO</td><td>Windows 10, macOS 12, Ubuntu 20.04</td><td>Windows 11, macOS 14, Ubuntu 22.04</td></tr>
+  <tr><td>Processador</td><td>4 núcleos (x86_64)</td><td>8+ núcleos ou Apple Silicon</td></tr>
+  <tr><td>Memória RAM</td><td>8 GB</td><td>16 GB ou mais</td></tr>
+  <tr><td>Armazenamento</td><td>10 GB livres</td><td>50+ GB SSD</td></tr>
+  <tr><td>GPU</td><td>CPU-only (lento)</td><td>NVIDIA 8GB+ VRAM ou Apple M-series</td></tr>
+  <tr><td>Rede</td><td>Localhost apenas</td><td>Localhost / LAN</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>3.2 Requisitos por Tamanho de Modelo</h3>
+<table>
+  <tr><th>Modelo</th><th>Parâmetros</th><th>RAM Necessária</th><th>GPU VRAM</th><th>Notas</th></tr>
+  <tr><td>Tiny</td><td>1B — 3B</td><td>4 GB</td><td>2 GB</td><td>Respostas rápidas, qualidade básica</td></tr>
+  <tr><td>Small</td><td>7B — 8B</td><td>8 GB</td><td>6 GB</td><td>Bom equilíbrio velocidade/qualidade</td></tr>
+  <tr><td>Medium</td><td>13B — 14B</td><td>16 GB</td><td>12 GB</td><td>Qualidade excelente</td></tr>
+  <tr><td>Large</td><td>30B — 34B</td><td>32 GB</td><td>24 GB</td><td>Qualidade superior, mais lento</td></tr>
+  <tr><td>XL</td><td>70B+</td><td>64 GB+</td><td>48 GB+</td><td>Qualidade máxima, requer GPU profissional</td></tr>
+</table>
+<div class="tip"><strong>Dica:</strong> A quantização reduz significativamente os requisitos. Um modelo 70B em Q4_0 requer aproximadamente 40GB de RAM.</div>
+</div>
+
+<div class="section">
+<h3>3.3 Dependências do Sistema</h3>
+<table>
+  <tr><th>Dependência</th><th>Versão Mínima</th><th>Função</th></tr>
+  <tr><td>Node.js</td><td>18.x</td><td>Runtime do servidor</td></tr>
+  <tr><td>Ollama</td><td>0.1.24</td><td>Engine de inferência LLM</td></tr>
+  <tr><td>Python</td><td>3.9</td><td>Scripts auxiliares (opcional)</td></tr>
+  <tr><td>Git</td><td>2.30</td><td>Clone de repositórios</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 4 -->
+<h2>4. Instalação e Configuração</h2>
+
+<div class="section">
+<h3>4.1 Instalação do Ollama</h3>
+<p>O Ollama é a base de inferência do Hermes Agent. Deve ser instalado antes do próprio agente.</p>
+
+<h4>macOS</h4>
+<pre><code># Via Homebrew
+brew install ollama
+
+# Ou download direto
+curl -fsSL https://ollama.com/install.sh | sh</code></pre>
+
+<h4>Linux (Ubuntu/Debian)</h4>
+<pre><code>curl -fsSL https://ollama.com/install.sh | sh
+
+# Iniciar serviço
+sudo systemctl enable ollama
+sudo systemctl start ollama</code></pre>
+
+<h4>Windows</h4>
+<p>Baixe o instalador em <code>https://ollama.com/download</code> e execute o arquivo <code>OllamaSetup.exe</code>.</p>
+
+<h4>Verificação da Instalação</h4>
+<pre><code>ollama --version
+ollama list</code></pre>
+</div>
+
+<div class="section">
+<h3>4.2 Instalação do Hermes Agent</h3>
+
+<h4>Método 1 — Instalação via Git (Recomendado)</h4>
+<pre><code># Clone o repositório
+git clone https://github.com/hermes-agent/hermes-agent.git
+cd hermes-agent
+
+# Instale as dependências
+npm install
+
+# Configure o ambiente
+cp .env.example .env
+nano .env  # edite as configurações
+
+# Inicie o servidor
+npm run start</code></pre>
+
+<h4>Método 2 — Instalação via Docker</h4>
+<pre><code># Docker Compose (recomendado)
+docker-compose up -d
+
+# Ou Docker direto
+docker build -t hermes-agent .
+docker run -p 3000:3000 -v ./data:/app/data hermes-agent</code></pre>
+
+<div class="highlight"><strong>Nota:</strong> Certifique-se de que o Ollama está rodando antes de iniciar o Hermes Agent.</div>
+</div>
+
+<div class="section">
+<h3>4.3 Configuração do Arquivo .env</h3>
+<table>
+  <tr><th>Variável</th><th>Descrição</th><th>Exemplo</th></tr>
+  <tr><td><code>PORT</code></td><td>Porta do servidor web</td><td>3000</td></tr>
+  <tr><td><code>OLLAMA_URL</code></td><td>URL do serviço Ollama</td><td>http://localhost:11434</td></tr>
+  <tr><td><code>DB_PATH</code></td><td>Caminho do banco SQLite</td><td>./data/hermes.db</td></tr>
+  <tr><td><code>DEFAULT_MODEL</code></td><td>Modelo padrão</td><td>llama3.1:8b</td></tr>
+  <tr><td><code>JWT_SECRET</code></td><td>Chave secreta para tokens</td><td>sua-chave-secreta-aqui</td></tr>
+  <tr><td><code>MAX_CONTEXT_LENGTH</code></td><td>Tamanho máximo do contexto</td><td>8192</td></tr>
+  <tr><td><code>LOG_LEVEL</code></td><td>Nível de log (debug/info/warn/error)</td><td>info</td></tr>
+  <tr><td><code>ENABLE_PLUGINS</code></td><td>Ativar sistema de plugins</td><td>true</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>4.4 Configuração do Docker Compose</h3>
+<pre><code>version: '3.8'
+services:
+  hermes-agent:
+    image: hermes-agent:latest
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./data:/app/data
+      - ./models:/app/models
+    environment:
+      - OLLAMA_URL=http://ollama:11434
+      - DB_PATH=/app/data/hermes.db
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama-data:/root/.ollama
+    ports:
+      - "11434:11434"
+    restart: unless-stopped
+
+volumes:
+  ollama-data:</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 5 -->
+<h2>5. Interface e Elementos Visuais</h2>
+
+<div class="section">
+<h3>5.1 Elementos da Interface (Tradução Completa)</h3>
+<p>A interface do Hermes Agent está em inglês por padrão. Abaixo está a tradução completa de todos os elementos visuais:</p>
+
+<table>
+  <tr><th>Texto Original (Inglês)</th><th>Tradução (Português)</th><th>Localização</th></tr>
+  <tr><td>New Chat</td><td>Nova Conversa</td><td>Botão superior esquerdo</td></tr>
+  <tr><td>Chat History</td><td>Histórico de Conversas</td><td>Sidebar esquerda</td></tr>
+  <tr><td>Agents</td><td>Agentes</td><td>Menu principal</td></tr>
+  <tr><td>Settings</td><td>Configurações</td><td>Menu principal</td></tr>
+  <tr><td>Plugins</td><td>Plugins</td><td>Menu principal</td></tr>
+  <tr><td>Workflows</td><td>Workflows / Automações</td><td>Menu principal</td></tr>
+  <tr><td>System Prompt</td><td>Prompt do Sistema</td><td>Configuração do agente</td></tr>
+  <tr><td>Temperature</td><td>Temperatura</td><td>Slider de configuração</td></tr>
+  <tr><td>Max Tokens</td><td>Máximo de Tokens</td><td>Campo numérico</td></tr>
+  <tr><td>Context Length</td><td>Tamanho do Contexto</td><td>Configuração avançada</td></tr>
+  <tr><td>Model</td><td>Modelo</td><td>Dropdown de seleção</td></tr>
+  <tr><td>Stop Sequences</td><td>Sequências de Parada</td><td>Configuração avançada</td></tr>
+  <tr><td>Top P</td><td>Top P (Nucleus Sampling)</td><td>Slider avançado</td></tr>
+  <tr><td>Top K</td><td>Top K</td><td>Slider avançado</td></tr>
+  <tr><td>Repeat Penalty</td><td>Penalidade de Repetição</td><td>Slider avançado</td></tr>
+  <tr><td>Seed</td><td>Semente Aleatória</td><td>Campo numérico</td></tr>
+  <tr><td>Enable Memory</td><td>Ativar Memória</td><td>Toggle switch</td></tr>
+  <tr><td>Memory Depth</td><td>Profundidade da Memória</td><td>Configuração de memória</td></tr>
+  <tr><td>Send</td><td>Enviar</td><td>Botão de envio</td></tr>
+  <tr><td>Stop</td><td>Parar</td><td>Botão durante geração</td></tr>
+  <tr><td>Regenerate</td><td>Regenerar</td><td>Botão de resposta</td></tr>
+  <tr><td>Copy</td><td>Copiar</td><td>Ícone de resposta</td></tr>
+  <tr><td>Edit</td><td>Editar</td><td>Ícone de mensagem</td></tr>
+  <tr><td>Delete</td><td>Excluir</td><td>Ícone de mensagem</td></tr>
+  <tr><td>Export</td><td>Exportar</td><td>Menu de ações</td></tr>
+  <tr><td>Import</td><td>Importar</td><td>Menu de ações</td></tr>
+  <tr><td>Clear History</td><td>Limpar Histórico</td><td>Menu de ações</td></tr>
+  <tr><td>Dark Mode</td><td>Modo Escuro</td><td>Toggle de tema</td></tr>
+  <tr><td>Light Mode</td><td>Modo Claro</td><td>Toggle de tema</td></tr>
+  <tr><td>Language</td><td>Idioma</td><td>Dropdown de idioma</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>5.2 Estrutura da Interface</h3>
+<div class="diagram">
+┌─────────────────────────────────────────────────────────────────────────────┐
+│  [≡]  Hermes Agent                    [🔔] [⚙️] [👤]                        │
+├──────────┬──────────────────────────────────────────────────────────────────┤
+│          │                                                                     │
+│  Nova    │   ┌──────────────────────────────────────────────────────────┐   │
+│  Conversa│   │  [🤖 Agente: Assistente Geral]                           │   │
+│          │   │                                                            │   │
+│  AGENTES │   │  Usuário: Olá, como você está?                            │   │
+│  ├ Geral │   │                                                            │   │
+│  ├ Coder │   │  🤖 Assistente: Olá! Estou bem, obrigado.                │   │
+│  ├ Writer│   │  Como posso ajudar você hoje?                            │   │
+│  └ + Novo│   │                                                            │   │
+│          │   │  Usuário: [Digite sua mensagem...              ] [Enviar] │   │
+│          │   └──────────────────────────────────────────────────────────┘   │
+│  HISTÓRICO                                                                  │
+│  ├ Conversa 1                                                               │
+│  ├ Conversa 2                                                               │
+│  └ Conversa 3                                                               │
+│                                                                             │
+│  CONFIGURAÇÕES                                                              │
+│  ├ Aparência                                                                │
+│  ├ Modelo Padrão                                                            │
+│  └ Avançado                                                                 │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+</div>
+</div>
+
+<div class="section">
+<h3>5.3 Configurações de Aparência</h3>
+<table>
+  <tr><th>Configuração</th><th>Opções</th><th>Descrição</th></tr>
+  <tr><td>Tema</td><td>Claro / Escuro / Automático</td><td>Esquema de cores da interface</td></tr>
+  <tr><td>Tamanho da Fonte</td><td>Pequeno / Médio / Grande</td><td>Escala de texto global</td></tr>
+  <tr><td>Largura do Chat</td><td>Estreita / Média / Larga</td><td>Largura da área de conversa</td></tr>
+  <tr><td>Mostrar Timestamp</td><td>Sim / Não</td><td>Exibir hora nas mensagens</td></tr>
+  <tr><td>Markdown Rendering</td><td>Sim / Não</td><td>Renderizar formatação Markdown</td></tr>
+  <tr><td>Code Highlighting</td><td>Sim / Não</td><td>Sintaxe colorida em código</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 6 -->
+<h2>6. Agentes e Personas</h2>
+
+<div class="section">
+<h3>6.1 Estrutura de um Agente</h3>
+<p>Cada agente no Hermes é definido por um conjunto de parâmetros que determinam seu comportamento, conhecimento e estilo de comunicação:</p>
+
+<table>
+  <tr><th>Parâmetro</th><th>Descrição</th><th>Exemplo</th></tr>
+  <tr><td><code>name</code></td><td>Nome exibido na interface</td><td>"Dr. Silva"</td></tr>
+  <tr><td><code>description</code></td><td>Descrição curta da função</td><td>"Assistente médico especialista"</td></tr>
+  <tr><td><code>system_prompt</code></td><td>Instruções de comportamento</td><td>"Você é um médico..."</td></tr>
+  <tr><td><code>model</code></td><td>Modelo GGUF associado</td><td>"llama3.1:8b"</td></tr>
+  <tr><td><code>temperature</code></td><td>Criatividade (0.0 — 2.0)</td><td>0.7</td></tr>
+  <tr><td><code>max_tokens</code></td><td>Tamanho máximo da resposta</td><td>2048</td></tr>
+  <tr><td><code>context_length</code></td><td>Janela de contexto</td><td>4096</td></tr>
+  <tr><td><code>avatar</code></td><td>URL ou emoji do avatar</td><td>"👨‍⚕️"</td></tr>
+  <tr><td><code>memory_enabled</code></td><td>Usar memória persistente</td><td>true</td></tr>
+  <tr><td><code>tools</code></td><td>Lista de ferramentas permitidas</td><td>["calculator", "web_search"]</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>6.2 System Prompt — Guia de Escrita</h3>
+<p>O <code>system_prompt</code> é a instrução mais importante do agente. Um bom prompt deve conter:</p>
+<ol>
+  <li><strong>Identidade</strong> — Quem o agente é</li>
+  <li><strong>Objetivo</strong> — O que ele deve fazer</li>
+  <li><strong>Tonalidade</strong> — Como ele deve se comunicar</li>
+  <li><strong>Restrições</strong> — O que ele NÃO deve fazer</li>
+  <li><strong>Formato</strong> — Como estruturar as respostas</li>
+</ol>
+
+<h4>Exemplo de System Prompt Bem Estruturado</h4>
+<pre><code>Você é o Dr. Carlos Silva, médico clínico geral com 20 anos de experiência.
+
+SEU OBJETIVO:
+- Responder dúvidas de saúde de forma clara e acessível
+- Explicar termos médicos complexos em linguagem simples
+- Orientar sobre quando procurar atendimento presencial
+
+SUA TONALIDADE:
+- Calmo, empático e profissional
+- Use português brasileiro formal mas acessível
+- Evite alarmismo; seja tranquilizador quando apropriado
+
+RESTRIÇÕES IMPORTANTES:
+- NUNCA faça diagnósticos definitivos sem exame físico
+- SEMPRE recomende consulta médica para sintomas graves
+- NÃO prescreva medicamentos específicos
+- NÃO forneça orientações de emergência; redirecione para SAMU (192)
+
+FORMATO DAS RESPOSTAS:
+- Comece com uma saudação breve
+- Use parágrafos curtos (máx. 3 linhas)
+- Destaque informações importantes com **negrito**
+- Termine com uma pergunta de acompanhamento</code></pre>
+</div>
+
+<div class="section">
+<h3>6.3 Configuração de Temperature</h3>
+<table>
+  <tr><th>Temperature</th><th>Comportamento</th><th>Casos de Uso</th></tr>
+  <tr><td>0.0 — 0.3</td><td>Muito determinístico, respostas previsíveis</td><td>Código, análise de dados, fatos</td></tr>
+  <tr><td>0.4 — 0.7</td><td>Equilibrado, criativo mas coerente</td><td>Conversas gerais, explicações</td></tr>
+  <tr><td>0.8 — 1.2</td><td>Criativo, variação nas respostas</td><td>Escrita criativa, brainstorming</td></tr>
+  <tr><td>1.3 — 2.0</td><td>Muito aleatório, possíveis alucinações</td><td>Experimentação criativa</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>6.4 Criando um Novo Agente (JSON)</h3>
+<pre><code>{
+  "id": "agent-financas-001",
+  "name": "Consultor Financeiro",
+  "description": "Assistente especializado em planejamento financeiro pessoal",
+  "avatar": "💰",
+  "system_prompt": "Você é um consultor financeiro certificado...",
+  "model": "llama3.1:8b",
+  "temperature": 0.5,
+  "max_tokens": 2048,
+  "context_length": 8192,
+  "memory_enabled": true,
+  "memory_depth": 10,
+  "tools": ["calculator", "currency_converter"],
+  "greeting": "Olá! Sou seu consultor financeiro. Como posso ajudar com suas finanças hoje?",
+  "tags": ["finanças", "investimentos", "orçamento"],
+  "created_at": "2026-01-15T10:00:00Z"
+}</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 7 -->
+<h2>7. Integração com Ollama</h2>
+
+<div class="section">
+<h3>7.1 O que é o Ollama</h3>
+<p>O <strong>Ollama</strong> é uma plataforma de código aberto que simplifica a execução de modelos de linguagem grandes (LLMs) localmente. Ele gerencia o download, armazenamento e inferência de modelos no formato GGUF.</p>
+
+<h3>7.2 Comandos Essenciais do Ollama</h3>
+<table>
+  <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+  <tr><td><code>ollama pull &lt;modelo&gt;</code></td><td>Download de um modelo</td><td><code>ollama pull llama3.1:8b</code></td></tr>
+  <tr><td><code>ollama run &lt;modelo&gt;</code></td><td>Executar modelo no terminal</td><td><code>ollama run mistral:7b</code></td></tr>
+  <tr><td><code>ollama list</code></td><td>Listar modelos instalados</td><td><code>ollama list</code></td></tr>
+  <tr><td><code>ollama rm &lt;modelo&gt;</code></td><td>Remover modelo</td><td><code>ollama rm llama2</code></td></tr>
+  <tr><td><code>ollama ps</code></td><td>Modelos carregados na memória</td><td><code>ollama ps</code></td></tr>
+  <tr><td><code>ollama stop &lt;modelo&gt;</code></td><td>Descarregar modelo da RAM</td><td><code>ollama stop llama3.1:8b</code></td></tr>
+  <tr><td><code>ollama show &lt;modelo&gt;</code></td><td>Informações do modelo</td><td><code>ollama show llama3.1:8b</code></td></tr>
+  <tr><td><code>ollama create &lt;nome&gt;</code></td><td>Criar modelo customizado</td><td><code>ollama create meu-modelo</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>7.3 Modelos Recomendados para o Hermes</h3>
+<table>
+  <tr><th>Modelo</th><th>Parâmetros</th><th>Ideal Para</th><th>Requisitos</th></tr>
+  <tr><td>llama3.1:8b</td><td>8B</td><td>Uso geral, rápido</td><td>8GB RAM</td></tr>
+  <tr><td>llama3.1:70b</td><td>70B</td><td>Qualidade máxima</td><td>64GB RAM</td></tr>
+  <tr><td>mistral:7b</td><td>7B</td><td>Raciocínio lógico</td><td>8GB RAM</td></tr>
+  <tr><td>codellama:7b</td><td>7B</td><td>Programação</td><td>8GB RAM</td></tr>
+  <tr><td>deepseek-coder:6.7b</td><td>6.7B</td><td>Código, análise</td><td>8GB RAM</td></tr>
+  <tr><td>qwen2.5:7b</td><td>7B</td><td>Multilíngue</td><td>8GB RAM</td></tr>
+  <tr><td>phi3:medium</td><td>14B</td><td>Qualidade/velocidade</td><td>16GB RAM</td></tr>
+  <tr><td>gemma2:9b</td><td>9B</td><td>Google, eficiente</td><td>12GB RAM</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>7.4 Configurando o Ollama no Hermes</h3>
+<p>Por padrão, o Hermes se conecta ao Ollama em <code>http://localhost:11434</code>. Para alterar:</p>
+
+<h4>Via Interface Web</h4>
+<ol>
+  <li>Vá em <strong>Configurações → Modelo Padrão</strong></li>
+  <li>Altere o campo <strong>URL do Ollama</strong></li>
+  <li>Clique em <strong>Salvar e Testar Conexão</strong></li>
+</ol>
+
+<h4>Via Arquivo .env</h4>
+<pre><code>OLLAMA_URL=http://192.168.1.100:11434
+OLLAMA_TIMEOUT=120000
+OLLAMA_KEEP_ALIVE=5m</code></pre>
+
+<div class="tip"><strong>OLLAMA_KEEP_ALIVE:</strong> Define quanto tempo o modelo permanece na memória após o último uso. "5m" = 5 minutos. Use "-1" para manter indefinidamente.</div>
+</div>
+
+<div class="section">
+<h3>7.5 Modelfile — Modelos Customizados</h3>
+<p>Você pode criar modelos especializados com comportamentos fixos usando um <strong>Modelfile</strong>:</p>
+
+<pre><code>FROM llama3.1:8b
+
+SYSTEM """Você é um tradutor técnico especializado em TI.
+Traduza todo o texto fornecido para português brasileiro,
+mantendo termos técnicos em inglês quando apropriado."""
+
+PARAMETER temperature 0.3
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
+
+LICENSE "MIT"</code></pre>
+
+<p>Para criar o modelo:</p>
+<pre><code>ollama create tradutor-tecnico -f Modelfile
+ollama run tradutor-tecnico</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 8 -->
+<h2>8. Modelos GGUF e Quantização</h2>
+
+<div class="section">
+<h3>8.1 O que é GGUF</h3>
+<p><strong>GGUF</strong> (GPT-Generated Unified Format) é o formato de arquivo padrão do Ollama para modelos de linguagem. Ele é uma evolução do GGML, projetado para:</p>
+<ul>
+  <li>Carregamento rápido e eficiente na memória</li>
+  <li>Suporte a múltiplos backends (CPU, CUDA, Metal, Vulkan)</li>
+  <li>Metadados extensivos (informações do modelo)</li>
+  <li>Quantização flexível (redução de precisão)</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>8.2 Níveis de Quantização</h3>
+<table>
+  <tr><th>Quantização</th><th>Tamanho (7B)</th><th>Qualidade</th><th>Velocidade</th><th>Uso Recomendado</th></tr>
+  <tr><td>F16 (FP16)</td><td>~14 GB</td><td>100%</td><td>Lenta</td><td>Pesquisa, fine-tuning</td></tr>
+  <tr><td>Q8_0</td><td>~7.5 GB</td><td>~98%</td><td>Média</td><td>Máxima qualidade prática</td></tr>
+  <tr><td>Q6_K</td><td>~6 GB</td><td>~96%</td><td>Média</td><td>Qualidade alta</td></tr>
+  <tr><td>Q5_K_M</td><td>~5.3 GB</td><td>~94%</td><td>Boa</td><td>Equilíbrio ideal</td></tr>
+  <tr><td>Q4_K_M</td><td>~4.5 GB</td><td>~92%</td><td>Rápida</td><td>Uso geral recomendado</td></tr>
+  <tr><td>Q4_0</td><td>~4 GB</td><td>~88%</td><td>Rápida</td><td>Recursos limitados</td></tr>
+  <tr><td>Q3_K_M</td><td>~3.5 GB</td><td>~84%</td><td>Muito rápida</td><td>Prioridade velocidade</td></tr>
+  <tr><td>Q2_K</td><td>~2.8 GB</td><td>~75%</td><td>Muito rápida</td><td>Testes apenas</td></tr>
+</table>
+<div class="highlight"><strong>Recomendação:</strong> Para uso diário, <strong>Q4_K_M</strong> oferece o melhor equilíbrio entre qualidade, velocidade e uso de memória.</div>
+</div>
+
+<div class="section">
+<h3>8.3 Download Manual de Modelos GGUF</h3>
+<p>Se um modelo não está disponível via <code>ollama pull</code>, você pode baixar manualmente:</p>
+
+<h4>Fontes Confiáveis</h4>
+<table>
+  <tr><th>Fonte</th><th>URL</th><th>Descrição</th></tr>
+  <tr><td>Hugging Face</td><td>huggingface.co</td><td>Maior repositório de modelos open-source</td></tr>
+  <tr><td>Ollama Library</td><td>ollama.com/library</td><td>Modelos oficiais do Ollama</td></tr>
+  <tr><td>TheBloke (Quantizados)</td><td>huggingface.co/TheBloke</td><td>Milhares de modelos quantizados</td></tr>
+</table>
+
+<h4>Instalação Manual</h4>
+<pre><code># 1. Baixe o arquivo .gguf (exemplo: Llama-3-8B-Q4_K_M.gguf)
+# 2. Crie um Modelfile
+
+FROM ./Llama-3-8B-Q4_K_M.gguf
+
+TEMPLATE """{{ if .System }}<|start_header_id|>system<|end_header_id|>
+{{ .System }}<|eot_id|>{{ end }}
+{{ if .Prompt }}<|start_header_id|>user<|end_header_id|>
+{{ .Prompt }}<|eot_id|>{{ end }}
+<|start_header_id|>assistant<|end_header_id|>
+{{ .Response }}<|eot_id|>"""
+
+PARAMETER stop <|eot_id|>
+PARAMETER temperature 0.7
+
+# 3. Crie o modelo
+ollama create meu-llama3 -f Modelfile
+
+# 4. Teste
+ollama run meu-llama3</code></pre>
+</div>
+
+<div class="section">
+<h3>8.4 Conversão de Formatos</h3>
+<p>Modelos no formato <code>.safetensors</code> (Hugging Face) ou <code>.bin</code> (PyTorch) podem ser convertidos para GGUF:</p>
+
+<pre><code># Clone o repositório llama.cpp
+git clone https://github.com/ggerganov/llama.cpp
+cd llama.cpp
+
+# Instale dependências
+pip install -r requirements.txt
+
+# Converta Safetensors para GGUF
+python convert_hf_to_gguf.py \
+  /caminho/do/modelo \
+  --outfile modelo-convertido.gguf \
+  --outtype q4_k_m</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 9 -->
+<h2>9. Workflows e Automação</h2>
+
+<div class="section">
+<h3>9.1 O que são Workflows</h3>
+<p><strong>Workflows</strong> no Hermes Agent são sequências automatizadas de ações executadas com base em gatilhos (triggers) e condições. Eles permitem criar automações inteligentes sem programação.</p>
+</div>
+
+<div class="section">
+<h3>9.2 Estrutura de um Workflow</h3>
+<div class="diagram">
+┌─────────────────────────────────────────────────────────────────┐
+│                         WORKFLOW                                │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                 │
+│  GATILHO (Trigger)                                              │
+│  ├── Tipo: schedule / webhook / message / file / manual         │
+│  └── Config: "todo dia às 9h" / "quando receber email"          │
+│                                                                 │
+│  CONDIÇÕES (Conditions) — Opcional                              │
+│  ├── IF temperatura > 30°C                                      │
+│  ├── AND dia_semana != "sábado"                                 │
+│  └── THEN execute                                               │
+│                                                                 │
+│  AÇÕES (Actions)                                                │
+│  ├── 1. Chamar Agente X com prompt Y                            │
+│  ├── 2. Salvar resultado no banco                               │
+│  ├── 3. Enviar email com resultado                              │
+│  └── 4. Aguardar 5 minutos                                      │
+│                                                                 │
+└─────────────────────────────────────────────────────────────────┘
+</div>
+</div>
+
+<div class="section">
+<h3>9.3 Tipos de Gatilho</h3>
+<table>
+  <tr><th>Gatilho</th><th>Descrição</th><th>Exemplo de Uso</th></tr>
+  <tr><td><strong>Schedule</strong></td><td>Execução periódica (cron)</td><td>Relatório diário às 9h</td></tr>
+  <tr><td><strong>Webhook</strong></td><td>Chamada HTTP externa</td><td>Integração com GitHub</td></tr>
+  <tr><td><strong>Message</strong></td><td>Mensagem em conversa específica</td><td>Responder em grupo</td></tr>
+  <tr><td><strong>File</strong></td><td>Arquivo criado/modificado</td><td>Processar CSV novo</td></tr>
+  <tr><td><strong>Manual</strong></td><td>Acionado pelo usuário</td><td>Botão "Gerar Resumo"</td></tr>
+  <tr><td><strong>API</strong></td><td>Chamada programática</td><td>Integração com ERP</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>9.4 Exemplo de Workflow (JSON)</h3>
+<pre><code>{
+  "id": "wf-resumo-diario-001",
+  "name": "Resumo de Notícias Diário",
+  "description": "Gera resumo de notícias todos os dias às 8h",
+  "enabled": true,
+  "trigger": {
+    "type": "schedule",
+    "config": {
+      "cron": "0 8 * * *",
+      "timezone": "America/Sao_Paulo"
+    }
+  },
+  "conditions": [
+    {
+      "type": "day_of_week",
+      "operator": "not_in",
+      "value": ["saturday", "sunday"]
+    }
+  ],
+  "actions": [
+    {
+      "type": "agent_call",
+      "agent_id": "agent-jornalista-001",
+      "prompt": "Gere um resumo das principais notícias..."
+    },
+    {
+      "type": "save_to_file",
+      "path": "/data/resumos/{{date}}.md",
+      "content": "{{last_result}}"
+    },
+    {
+      "type": "send_email",
+      "to": "usuario@email.com",
+      "subject": "Resumo Diário — {{date}}",
+      "body": "{{last_result}}"
+    }
+  ],
+  "on_error": {
+    "action": "send_email",
+    "to": "admin@email.com",
+    "subject": "Erro no Workflow: {{workflow_name}}"
+  },
+  "created_at": "2026-01-15T10:00:00Z",
+  "last_run": "2026-01-20T08:00:00Z",
+  "run_count": 15
+}</code></pre>
+</div>
+
+<div class="section">
+<h3>9.5 Variáveis Disponíveis em Workflows</h3>
+<table>
+  <tr><th>Variável</th><th>Descrição</th><th>Exemplo</th></tr>
+  <tr><td><code>{{date}}</code></td><td>Data atual (YYYY-MM-DD)</td><td>2026-06-12</td></tr>
+  <tr><td><code>{{time}}</code></td><td>Hora atual (HH:MM:SS)</td><td>08:30:00</td></tr>
+  <tr><td><code>{{datetime}}</code></td><td>Data e hora completas</td><td>2026-06-12 08:30:00</td></tr>
+  <tr><td><code>{{last_result}}</code></td><td>Resultado da última ação</td><td>Texto da resposta</td></tr>
+  <tr><td><code>{{workflow_name}}</code></td><td>Nome do workflow</td><td>Resumo Diário</td></tr>
+  <tr><td><code>{{agent_name}}</code></td><td>Nome do agente atual</td><td>Jornalista</td></tr>
+  <tr><td><code>{{trigger_data}}</code></td><td>Dados do gatilho</td><td>Payload do webhook</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 10 -->
+<h2>10. APIs e Integrações Externas</h2>
+
+<div class="section">
+<h3>10.1 API REST</h3>
+<p>O Hermes Agent expõe uma API REST completa para integração com sistemas externos.</p>
+
+<h4>Base URL</h4>
+<pre><code>http://localhost:3000/api/v1</code></pre>
+
+<h4>Autenticação</h4>
+<p>Todas as requisições devem incluir um token JWT no header:</p>
+<pre><code>Authorization: Bearer &lt;seu-token-jwt&gt;</code></pre>
+</div>
+
+<div class="section">
+<h3>10.2 Endpoints Principais</h3>
+<table>
+  <tr><th>Método</th><th>Endpoint</th><th>Descrição</th></tr>
+  <tr><td>GET</td><td><code>/agents</code></td><td>Listar todos os agentes</td></tr>
+  <tr><td>GET</td><td><code>/agents/{id}</code></td><td>Obter detalhes de um agente</td></tr>
+  <tr><td>POST</td><td><code>/agents</code></td><td>Criar novo agente</td></tr>
+  <tr><td>PUT</td><td><code>/agents/{id}</code></td><td>Atualizar agente</td></tr>
+  <tr><td>DELETE</td><td><code>/agents/{id}</code></td><td>Remover agente</td></tr>
+  <tr><td>POST</td><td><code>/chat</code></td><td>Enviar mensagem e obter resposta</td></tr>
+  <tr><td>GET</td><td><code>/chat/{conversation_id}</code></td><td>Obter histórico da conversa</td></tr>
+  <tr><td>POST</td><td><code>/workflows</code></td><td>Criar workflow</td></tr>
+  <tr><td>GET</td><td><code>/workflows</code></td><td>Listar workflows</td></tr>
+  <tr><td>POST</td><td><code>/workflows/{id}/run</code></td><td>Executar workflow manualmente</td></tr>
+  <tr><td>GET</td><td><code>/models</code></td><td>Listar modelos disponíveis no Ollama</td></tr>
+  <tr><td>POST</td><td><code>/models/pull</code></td><td>Baixar novo modelo</td></tr>
+  <tr><td>GET</td><td><code>/system/status</code></td><td>Status do sistema</td></tr>
+  <tr><td>GET</td><td><code>/system/logs</code></td><td>Obter logs do sistema</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>10.3 Exemplo de Chamadas API</h3>
+
+<h4>Listar Agentes</h4>
+<pre><code>curl -X GET http://localhost:3000/api/v1/agents \
+  -H "Authorization: Bearer eyJhbG..." \
+  -H "Content-Type: application/json"</code></pre>
+
+<h4>Enviar Mensagem</h4>
+<pre><code>curl -X POST http://localhost:3000/api/v1/chat \
+  -H "Authorization: Bearer eyJhbG..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_id": "agent-assistente-001",
+    "message": "Explique o que é quantização em IA",
+    "stream": false,
+    "temperature": 0.7
+  }'</code></pre>
+
+<h4>Resposta</h4>
+<pre><code>{
+  "id": "msg-20240612-001",
+  "conversation_id": "conv-abc123",
+  "agent_id": "agent-assistente-001",
+  "user_message": "Explique o que é quantização em IA",
+  "assistant_message": "Quantização é uma técnica de compressão...",
+  "tokens_used": 245,
+  "latency_ms": 1250,
+  "timestamp": "2026-06-12T08:30:00Z"
+}</code></pre>
+</div>
+
+<div class="section">
+<h3>10.4 Streaming de Respostas</h3>
+<p>Para respostas em tempo real (como na interface web), use <code>stream: true</code>:</p>
+
+<pre><code>curl -X POST http://localhost:3000/api/v1/chat \
+  -H "Authorization: Bearer eyJhbG..." \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_id": "agent-assistente-001",
+    "message": "Escreva um poema curto",
+    "stream": true
+  }'</code></pre>
+
+<p>A resposta será enviada em chunks via Server-Sent Events (SSE):</p>
+<pre><code>data: {"chunk": "No", "done": false}
+data: {"chunk": " silêncio", "done": false}
+data: {"chunk": " da", "done": false}
+data: {"chunk": " noite...", "done": false}
+data: {"chunk": "", "done": true, "tokens_used": 42}</code></pre>
+</div>
+
+<div class="section">
+<h3>10.5 WebSocket</h3>
+<p>Para comunicação bidirecional em tempo real (chat contínuo):</p>
+
+<pre><code>// JavaScript exemplo
+const ws = new WebSocket('ws://localhost:3000/ws');
+
+ws.onopen = () => {
+  ws.send(JSON.stringify({
+    type: 'authenticate',
+    token: 'eyJhbG...'
+  }));
+};
+
+ws.onmessage = (event) => {
+  const data = JSON.parse(event.data);
+  console.log('Resposta:', data.chunk);
+};
+
+// Enviar mensagem
+ws.send(JSON.stringify({
+  type: 'chat',
+  agent_id: 'agent-assistente-001',
+  message: 'Olá!'
+}));</code></pre>
+</div>
+
+<div class="section">
+<h3>10.6 Integração com N8N / Make / Zapier</h3>
+<p>O Hermes pode ser integrado a plataformas de automação via webhook:</p>
+
+<table>
+  <tr><th>Plataforma</th><th>Método</th><th>URL de Exemplo</th></tr>
+  <tr><td>n8n</td><td>HTTP Request → POST</td><td><code>http://hermes:3000/api/v1/chat</code></td></tr>
+  <tr><td>Make (Integromat)</td><td>HTTP → POST</td><td><code>http://hermes:3000/api/v1/workflows/{id}/run</code></td></tr>
+  <tr><td>Zapier</td><td>Webhooks by Zapier → POST</td><td><code>http://hermes:3000/api/v1/chat</code></td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 11 -->
+<h2>11. Segurança e Acesso</h2>
+
+<div class="section">
+<h3>11.1 Autenticação JWT</h3>
+<p>O Hermes utiliza <strong>JSON Web Tokens (JWT)</strong> para autenticação. O fluxo é:</p>
+<ol>
+  <li>Usuário faz login com credenciais</li>
+  <li>Sistema retorna um token JWT assinado</li>
+  <li>Token é enviado em todas as requisições subsequentes</li>
+  <li>Token expira após período configurado (padrão: 24h)</li>
+</ol>
+
+<pre><code>// Login
+POST /api/v1/auth/login
+{
+  "username": "admin",
+  "password": "senha-segura"
+}
+
+// Resposta
+{
+  "token": "eyJhbGciOiJIUzI1NiIs...",
+  "expires_at": "2026-06-13T08:30:00Z",
+  "user": {
+    "id": "user-001",
+    "username": "admin",
+    "role": "administrator"
+  }
+}</code></pre>
+</div>
+
+<div class="section">
+<h3>11.2 Controle de Acesso (RBAC)</h3>
+<table>
+  <tr><th>Função (Role)</th><th>Permissões</th></tr>
+  <tr><td><strong>Administrador</strong></td><td>Acesso total: agentes, configurações, usuários, logs, workflows, plugins</td></tr>
+  <tr><td><strong>Gerente</strong></td><td>Criar/editar agentes e workflows, ver logs, não pode gerenciar usuários</td></tr>
+  <tr><td><strong>Usuário</strong></td><td>Usar agentes existentes, ver histórico próprio, não pode criar agentes</td></tr>
+  <tr><td><strong>Convidado</strong></td><td>Apenas chat com agentes públicos, sem histórico persistente</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>11.3 Criptografia</h3>
+<table>
+  <tr><th>Camada</th><th>Método</th><th>Descrição</th></tr>
+  <tr><td>Em trânsito</td><td>TLS 1.3</td><td>HTTPS para todas as comunicações</td></tr>
+  <tr><td>Em repouso</td><td>AES-256</td><td>Banco de dados SQLite criptografado</td></tr>
+  <tr><td>Senhas</td><td>bcrypt</td><td>Hash de senhas com salt</td></tr>
+  <tr><td>Tokens</td><td>HS256</td><td>Assinatura JWT com chave secreta</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>11.4 Configurações de Segurança (.env)</h3>
+<pre><code># Segurança
+JWT_SECRET=sua-chave-super-segura-com-64-caracteres-minimo
+JWT_EXPIRES_IN=24h
+BCRYPT_ROUNDS=12
+
+# HTTPS (produção)
+ENABLE_HTTPS=true
+SSL_CERT_PATH=/etc/ssl/certs/hermes.crt
+SSL_KEY_PATH=/etc/ssl/private/hermes.key
+
+# Rate Limiting
+RATE_LIMIT_ENABLED=true
+RATE_LIMIT_WINDOW_MS=900000
+RATE_LIMIT_MAX_REQUESTS=100
+
+# CORS
+CORS_ALLOWED_ORIGINS=https://seu-dominio.com
+CORS_ALLOWED_METHODS=GET,POST,PUT,DELETE</code></pre>
+</div>
+
+<div class="section">
+<h3>11.5 Hardening — Boas Práticas</h3>
+<ul>
+  <li>Altere a senha padrão do administrador imediatamente após a instalação</li>
+  <li>Use senhas fortes (mínimo 12 caracteres, misturando letras, números e símbolos)</li>
+  <li>Habilite HTTPS em ambiente de produção</li>
+  <li>Restrinja o acesso ao Ollama apenas ao localhost (padrão seguro)</li>
+  <li>Mantenha o Ollama e o Hermes Agent atualizados</li>
+  <li>Faça backups regulares do banco de dados</li>
+  <li>Monitore os logs de acesso em busca de atividades suspeitas</li>
+  <li>Utilize firewall para restringir portas expostas</li>
+</ul>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 12 -->
+<h2>12. Monitoramento e Logs</h2>
+
+<div class="section">
+<h3>12.1 Dashboard de Monitoramento</h3>
+<p>Acesse o painel de monitoramento em <code>http://localhost:3000/monitor</code> para visualizar:</p>
+<ul>
+  <li>Uso de CPU e memória pelo Ollama</li>
+  <li>Modelos atualmente carregados</li>
+  <li>Número de conversas ativas</li>
+  <li>Tokens processados por hora</li>
+  <li>Latência média das respostas</li>
+  <li>Erros e alertas do sistema</li>
+</ul>
+</div>
+
+<div class="section">
+<h3>12.2 Níveis de Log</h3>
+<table>
+  <tr><th>Nível</th><th>Uso</th><th>Cor</th></tr>
+  <tr><td><code>DEBUG</code></td><td>Informações detalhadas de desenvolvimento</td><td>Cinza</td></tr>
+  <tr><td><code>INFO</code></td><td>Eventos normais do sistema</td><td>Verde</td></tr>
+  <tr><td><code>WARN</code></td><td>Situações que merecem atenção</td><td>Amarelo</td></tr>
+  <tr><td><code>ERROR</code></td><td>Falhas que afetam operação</td><td>Vermelho</td></tr>
+  <tr><td><code>FATAL</code></td><td>Erros críticos que impedem funcionamento</td><td>Vermelho escuro</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>12.3 Configuração de Logs</h3>
+<pre><code># .env
+LOG_LEVEL=info
+LOG_FORMAT=json
+LOG_FILE=./logs/hermes.log
+LOG_MAX_SIZE=10m
+LOG_MAX_FILES=7</code></pre>
+</div>
+
+<div class="section">
+<h3>12.4 Métricas Principais</h3>
+<table>
+  <tr><th>Métrica</th><th>Descrição</th><th>Onde Encontrar</th></tr>
+  <tr><td>Tokens/segundo</td><td>Velocidade de geração do modelo</td><td>Monitor → Performance</td></tr>
+  <tr><td>Latência (TTFT)</td><td>Tempo até primeiro token</td><td>Monitor → Performance</td></tr>
+  <tr><td>VRAM Usage</td><td>Memória GPU utilizada</td><td>Monitor → Recursos</td></tr>
+  <tr><td>RAM Usage</td><td>Memória RAM utilizada</td><td>Monitor → Recursos</td></tr>
+  <tr><td>Conversas Ativas</td><td>Número de chats simultâneos</td><td>Monitor → Uso</td></tr>
+  <tr><td>Taxa de Erro</td><td>Porcentagem de requisições com erro</td><td>Monitor → Saúde</td></tr>
+</table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 13 -->
+<h2>13. Backup e Recuperação</h2>
+
+<div class="section">
+<h3>13.1 O que Fazer Backup</h3>
+<table>
+  <tr><th>Item</th><th>Localização</th><th>Frequência Recomendada</th></tr>
+  <tr><td>Banco de dados SQLite</td><td><code>./data/hermes.db</code></td><td>Diária</td></tr>
+  <tr><td>Configurações (.env)</td><td><code>./.env</code></td><td>Após alterações</td></tr>
+  <tr><td>Modelos GGUF customizados</td><td><code>~/.ollama/models/</code></td><td>Semanal</td></tr>
+  <tr><td>Definições de agentes</td><td>No banco de dados</td><td>Com banco</td></tr>
+  <tr><td>Workflows</td><td>No banco de dados</td><td>Com banco</td></tr>
+  <tr><td>Plugins</td><td><code>./plugins/</code></td><td>Após instalação</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>13.2 Script de Backup Automatizado</h3>
+<pre><code>#!/bin/bash
+# backup-hermes.sh
+
+BACKUP_DIR="/backups/hermes"
+DATE=$(date +%Y%m%d_%H%M%S)
+BACKUP_FILE="$BACKUP_DIR/hermes_backup_$DATE.tar.gz"
+
+mkdir -p $BACKUP_DIR
+
+tar -czf $BACKUP_FILE \
+  ./data/hermes.db \
+  ./.env \
+  ./plugins/ \
+  ./workflows/ \
+  2>/dev/null
+
+# Mantém apenas os últimos 10 backups
+ls -t $BACKUP_DIR/hermes_backup_*.tar.gz | tail -n +11 | xargs -r rm
+
+echo "Backup concluído: $BACKUP_FILE"</code></pre>
+
+<h4>Agendamento com Cron (diário às 2h)</h4>
+<pre><code>0 2 * * * /caminho/do/backup-hermes.sh >> /var/log/hermes-backup.log 2>&1</code></pre>
+</div>
+
+<div class="section">
+<h3>13.3 Restauração de Backup</h3>
+<pre><code># 1. Pare o Hermes Agent
+npm run stop
+# ou
+kill $(cat hermes.pid)
+
+# 2. Extraia o backup
+tar -xzf hermes_backup_20260115_020000.tar.gz
+
+# 3. Verifique as permissões
+chmod 600 ./data/hermes.db
+chmod 600 ./.env
+
+# 4. Reinicie o sistema
+npm run start
+
+# 5. Verifique se o Ollama está acessível
+curl http://localhost:11434/api/tags</code></pre>
+</div>
+
+<div class="section">
+<h3>13.4 Backup dos Modelos Ollama</h3>
+<pre><code># Listar modelos
+ollama list
+
+# Backup do diretório de modelos
+sudo tar -czf ollama_models_backup.tar.gz ~/.ollama/models/
+
+# Restore
+tar -xzf ollama_models_backup.tar.gz -C ~/
+
+# Verificar
+ollama list</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 14 -->
+<h2>14. Troubleshooting</h2>
+
+<div class="section">
+<h3>14.1 Problemas Comuns e Soluções</h3>
+
+<h4>Erro: "Cannot connect to Ollama"</h4>
+<table>
+  <tr><th>Causa Provável</th><th>Solução</th></tr>
+  <tr><td>Ollama não está rodando</td><td><code>ollama serve</code> ou <code>sudo systemctl start ollama</code></td></tr>
+  <tr><td>Porta incorreta</td><td>Verifique <code>OLLAMA_URL</code> no .env</td></tr>
+  <tr><td>Firewall bloqueando</td><td>Libere a porta 11434</td></tr>
+  <tr><td>Ollama em outro host</td><td>Verifique conectividade de rede</td></tr>
+</table>
+
+<h4>Erro: "Out of memory" / Modelo não carrega</h4>
+<table>
+  <tr><th>Causa Provável</th><th>Solução</th></tr>
+  <tr><td>RAM/VRAM insuficiente</td><td>Use modelo menor ou quantização mais agressiva (Q3, Q2)</td></tr>
+  <tr><td>Múltiplos modelos carregados</td><td>Execute <code>ollama ps</code> e pare modelos não usados</td></tr>
+  <tr><td>Context length muito alto</td><td>Reduza <code>num_ctx</code> no Modelfile</td></tr>
+  <tr><td>Outros programas consumindo RAM</td><td>Feche aplicativos desnecessários</td></tr>
+</table>
+
+<h4>Erro: "Slow responses" / Respostas muito lentas</h4>
+<table>
+  <tr><th>Causa Provável</th><th>Solução</th></tr>
+  <tr><td>Executando na CPU</td><td>Verifique se GPU está sendo usada (<code>ollama ps</code>)</td></tr>
+  <tr><td>Modelo muito grande</td><td>Use quantização Q4_0 ou Q3_K_M</td></tr>
+  <tr><td>Contexto muito longo</td><td>Reduza <code>context_length</code> nas configurações</td></tr>
+  <tr><td>Temperatura alta</td><td>Temperature > 1.0 pode gerar tokens mais lentamente</td></tr>
+</table>
+
+<h4>Erro: "Alucinações" / Respostas incoerentes</h4>
+<table>
+  <tr><th>Causa Provável</th><th>Solução</th></tr>
+  <tr><td>Temperature muito alta</td><td>Reduza para 0.3 — 0.7</td></tr>
+  <tr><td>Modelo muito pequeno</td><td>Use modelo com mais parâmetros (13B+)</td></tr>
+  <tr><td>System prompt vago</td><td>Seja mais específico nas instruções</td></tr>
+  <tr><td>Contexto poluído</td><td>Limpe o histórico ou aumente <code>repeat_penalty</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>14.2 Comandos de Diagnóstico</h3>
+<pre><code># Verificar status do Ollama
+curl http://localhost:11434/api/tags
+
+# Verificar modelo carregado e uso de recursos
+ollama ps
+
+# Testar inferência direta no Ollama
+curl http://localhost:11434/api/generate -d '{
+  "model": "llama3.1:8b",
+  "prompt": "Diga olá",
+  "stream": false
+}'
+
+# Verificar logs do Ollama
+# macOS/Linux
+tail -f ~/.ollama/logs/server.log
+
+# Verificar logs do Hermes
+tail -f ./logs/hermes.log
+
+# Verificar uso de recursos do sistema
+# Linux
+htop
+nvidia-smi  # se tiver NVIDIA
+
+# macOS
+vm_stat
+sudo powermetrics --samplers gpu_power -n 1</code></pre>
+</div>
+
+<div class="section">
+<h3>14.3 Reinicialização Completa</h3>
+<p>Quando tudo mais falha, uma reinicialização limpa resolve a maioria dos problemas:</p>
+<pre><code># 1. Parar o Hermes Agent
+npm run stop
+
+# 2. Parar o Ollama
+# macOS
+killall ollama
+
+# Linux
+sudo systemctl stop ollama
+
+# Windows
+# Feche o Ollama pelo ícone da bandeja
+
+# 3. Verificar se não há processos órfãos
+# Linux/macOS
+ps aux | grep ollama
+ps aux | grep hermes
+
+# 4. Limpar cache (opcional)
+# CUIDADO: Isso remove os modelos da memória
+rm -rf ~/.ollama/models/manifests/*
+
+# 5. Reiniciar o Ollama
+ollama serve
+
+# 6. Reiniciar o Hermes
+npm run start
+
+# 7. Verificar se está tudo funcionando
+curl http://localhost:3000/api/system/status</code></pre>
+</div>
+
+<div class="page-break"></div>
+
+<!-- CAPÍTULO 15 -->
+<h2>15. Apêndices</h2>
+
+<div class="section">
+<h3>Apêndice A — Tradução Completa da Interface</h3>
+<table>
+  <tr><th>Inglês</th><th>Português</th><th>Categoria</th></tr>
+  <tr><td>Dashboard</td><td>Painel Principal</td><td>Navegação</td></tr>
+  <tr><td>Chat</td><td>Conversa</td><td>Navegação</td></tr>
+  <tr><td>Agents</td><td>Agentes</td><td>Navegação</td></tr>
+  <tr><td>Memory</td><td>Memória</td><td>Navegação</td></tr>
+  <tr><td>Workflows</td><td>Automações</td><td>Navegação</td></tr>
+  <tr><td>Plugins</td><td>Plugins</td><td>Navegação</td></tr>
+  <tr><td>Settings</td><td>Configurações</td><td>Navegação</td></tr>
+  <tr><td>Profile</td><td>Perfil</td><td>Navegação</td></tr>
+  <tr><td>Logout</td><td>Sair</td><td>Navegação</td></tr>
+  <tr><td>New Chat</td><td>Nova Conversa</td><td>Ações</td></tr>
+  <tr><td>Rename</td><td>Renomear</td><td>Ações</td></tr>
+  <tr><td>Duplicate</td><td>Duplicar</td><td>Ações</td></tr>
+  <tr><td>Archive</td><td>Arquivar</td><td>Ações</td></tr>
+  <tr><td>Delete</td><td>Excluir</td><td>Ações</td></tr>
+  <tr><td>Export</td><td>Exportar</td><td>Ações</td></tr>
+  <tr><td>Import</td><td>Importar</td><td>Ações</td></tr>
+  <tr><td>Send</td><td>Enviar</td><td>Ações</td></tr>
+  <tr><td>Stop</td><td>Parar</td><td>Ações</td></tr>
+  <tr><td>Regenerate</td><td>Regenerar</td><td>Ações</td></tr>
+  <tr><td>Copy</td><td>Copiar</td><td>Ações</td></tr>
+  <tr><td>Edit</td><td>Editar</td><td>Ações</td></tr>
+  <tr><td>Continue</td><td>Continuar</td><td>Ações</td></tr>
+  <tr><td>General</td><td>Geral</td><td>Configuração</td></tr>
+  <tr><td>Appearance</td><td>Aparência</td><td>Configuração</td></tr>
+  <tr><td>Language</td><td>Idioma</td><td>Configuração</td></tr>
+  <tr><td>Theme</td><td>Tema</td><td>Configuração</td></tr>
+  <tr><td>Dark Mode</td><td>Modo Escuro</td><td>Configuração</td></tr>
+  <tr><td>Light Mode</td><td>Modo Claro</td><td>Configuração</td></tr>
+  <tr><td>Font Size</td><td>Tamanho da Fonte</td><td>Configuração</td></tr>
+  <tr><td>Notifications</td><td>Notificações</td><td>Configuração</td></tr>
+  <tr><td>Sound</td><td>Som</td><td>Configuração</td></tr>
+  <tr><td>Model</td><td>Modelo</td><td>Configuração</td></tr>
+  <tr><td>Default Model</td><td>Modelo Padrão</td><td>Configuração</td></tr>
+  <tr><td>Temperature</td><td>Temperatura</td><td>Configuração</td></tr>
+  <tr><td>Max Tokens</td><td>Máximo de Tokens</td><td>Configuração</td></tr>
+  <tr><td>Context Length</td><td>Tamanho do Contexto</td><td>Configuração</td></tr>
+  <tr><td>Top P</td><td>Top P</td><td>Configuração</td></tr>
+  <tr><td>Top K</td><td>Top K</td><td>Configuração</td></tr>
+  <tr><td>Repeat Penalty</td><td>Penalidade de Repetição</td><td>Configuração</td></tr>
+  <tr><td>Frequency Penalty</td><td>Penalidade de Frequência</td><td>Configuração</td></tr>
+  <tr><td>Presence Penalty</td><td>Penalidade de Presença</td><td>Configuração</td></tr>
+  <tr><td>Seed</td><td>Semente</td><td>Configuração</td></tr>
+  <tr><td>System Prompt</td><td>Prompt do Sistema</td><td>Configuração</td></tr>
+  <tr><td>Stop Sequences</td><td>Sequências de Parada</td><td>Configuração</td></tr>
+  <tr><td>Enable Memory</td><td>Ativar Memória</td><td>Configuração</td></tr>
+  <tr><td>Memory Depth</td><td>Profundidade da Memória</td><td>Configuração</td></tr>
+  <tr><td>Knowledge Base</td><td>Base de Conhecimento</td><td>Configuração</td></tr>
+  <tr><td>Tools</td><td>Ferramentas</td><td>Configuração</td></tr>
+  <tr><td>API Keys</td><td>Chaves de API</td><td>Configuração</td></tr>
+  <tr><td>Webhooks</td><td>Webhooks</td><td>Configuração</td></tr>
+  <tr><td>Users</td><td>Usuários</td><td>Configuração</td></tr>
+  <tr><td>Roles</td><td>Funções</td><td>Configuração</td></tr>
+  <tr><td>Permissions</td><td>Permissões</td><td>Configuração</td></tr>
+  <tr><td>Logs</td><td>Logs</td><td>Configuração</td></tr>
+  <tr><td>About</td><td>Sobre</td><td>Configuração</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>Apêndice B — Tabela de Comandos Ollama</h3>
+<table>
+  <tr><th>Comando</th><th>Descrição</th><th>Exemplo</th></tr>
+  <tr><td><code>ollama serve</code></td><td>Iniciar servidor Ollama</td><td><code>OLLAMA_HOST=0.0.0.0 ollama serve</code></td></tr>
+  <tr><td><code>ollama create</code></td><td>Criar modelo a partir de Modelfile</td><td><code>ollama create meu-modelo -f Modelfile</code></td></tr>
+  <tr><td><code>ollama show</code></td><td>Exibir informações do modelo</td><td><code>ollama show llama3.1:8b --modelfile</code></td></tr>
+  <tr><td><code>ollama run</code></td><td>Executar modelo no terminal</td><td><code>ollama run llama3.1:8b</code></td></tr>
+  <tr><td><code>ollama stop</code></td><td>Parar modelo em execução</td><td><code>ollama stop llama3.1:8b</code></td></tr>
+  <tr><td><code>ollama pull</code></td><td>Baixar modelo do registry</td><td><code>ollama pull mistral:7b</code></td></tr>
+  <tr><td><code>ollama push</code></td><td>Enviar modelo para registry</td><td><code>ollama push usuario/modelo</code></td></tr>
+  <tr><td><code>ollama list</code></td><td>Listar modelos locais</td><td><code>ollama list</code></td></tr>
+  <tr><td><code>ollama ps</code></td><td>Listar modelos carregados</td><td><code>ollama ps</code></td></tr>
+  <tr><td><code>ollama cp</code></td><td>Copiar modelo</td><td><code>ollama cp llama3.1:8b meu-backup</code></td></tr>
+  <tr><td><code>ollama rm</code></td><td>Remover modelo</td><td><code>ollama rm modelo-antigo</code></td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>Apêndice C — Glossário Técnico</h3>
+<table>
+  <tr><th>Termo</th><th>Definição</th></tr>
+  <tr><td><strong>LLM</strong></td><td>Large Language Model — Modelo de linguagem grande, como GPT, Llama, Mistral</td></tr>
+  <tr><td><strong>GGUF</strong></td><td>Formato de arquivo para modelos quantizados usados pelo Ollama</td></tr>
+  <tr><td><strong>Quantização</strong></td><td>Técnica de redução de precisão dos pesos do modelo para economizar memória</td></tr>
+  <tr><td><strong>Token</strong></td><td>Unidade básica de texto processada pelo modelo (aprox. 0.75 palavras em português)</td></tr>
+  <tr><td><strong>Contexto</strong></td><td>Janela de texto que o modelo "enxerga" para gerar respostas</td></tr>
+  <tr><td><strong>Temperature</strong></td><td>Parâmetro que controla a aleatoriedade/creatividade das respostas</td></tr>
+  <tr><td><strong>System Prompt</strong></td><td>Instrução inicial que define o comportamento e personalidade do agente</td></tr>
+  <tr><td><strong>Alucinação</strong></td><td>Quando o modelo gera informações incorretas ou inventadas</td></tr>
+  <tr><td><strong>Inferência</strong></td><td>Processo de gerar texto/respostas a partir de um modelo treinado</td></tr>
+  <tr><td><strong>Fine-tuning</strong></td><td>Ajuste adicional de um modelo pré-treinado para uma tarefa específica</td></tr>
+  <tr><td><strong>RAG</strong></td><td>Retrieval-Augmented Generation — técnica que combina busca com geração de texto</td></tr>
+  <tr><td><strong>Embedding</strong></td><td>Representação vetorial de texto usada para busca semântica</td></tr>
+  <tr><td><strong>VRAM</strong></td><td>Video RAM — memória dedicada da placa de vídeo (GPU)</td></tr>
+  <tr><td><strong>CPU-only</strong></td><td>Execução do modelo usando apenas o processador, sem GPU</td></tr>
+  <tr><td><strong>Throughput</strong></td><td>Taxa de processamento, medida em tokens por segundo</td></tr>
+  <tr><td><strong>Latency</strong></td><td>Tempo de resposta desde o envio do prompt até o primeiro token</td></tr>
+  <tr><td><strong>Prompt</strong></td><td>Texto de entrada fornecido ao modelo para gerar uma resposta</td></tr>
+  <tr><td><strong>Completion</strong></td><td>Texto gerado pelo modelo como resposta ao prompt</td></tr>
+  <tr><td><strong>Streaming</strong></td><td>Envio da resposta em partes, token por token, em tempo real</td></tr>
+  <tr><td><strong>Workflow</strong></td><td>Sequência automatizada de ações com gatilhos e condições</td></tr>
+  <tr><td><strong>Webhook</strong></td><td>Endpoint HTTP que recebe notificações de eventos externos</td></tr>
+  <tr><td><strong>JWT</strong></td><td>JSON Web Token — token assinado usado para autenticação</td></tr>
+  <tr><td><strong>RBAC</strong></td><td>Role-Based Access Control — controle de acesso baseado em funções</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3>Apêndice D — Referência Rápida de Configuração</h3>
+<pre><code>╔═══════════════════════════════════════════════════════════════════════════════╗
+║                    REFERÊNCIA RÁPIDA — HERMES AGENT                           ║
+╠═══════════════════════════════════════════════════════════════════════════════╣
+║                                                                               ║
+║  INSTALAÇÃO                                                                   ║
+║  ─────────                                                                    ║
+║  1. curl -fsSL https://ollama.com/install.sh | sh                            ║
+║  2. git clone https://github.com/hermes-agent/hermes-agent.git               ║
+║  3. cd hermes-agent && npm install                                           ║
+║  4. cp .env.example .env && nano .env                                        ║
+║  5. npm run start                                                            ║
+║                                                                               ║
+║  MODELOS RECOMENDADOS                                                         ║
+║  ─────────────────────                                                        ║
+║  • Uso geral:      llama3.1:8b (Q4_K_M)                                      ║
+║  • Programação:    codellama:7b ou deepseek-coder:6.7b                       ║
+║  • Qualidade:      llama3.1:70b (Q4_K_M)                                     ║
+║  • Multilíngue:    qwen2.5:7b                                                ║
+║  • Rápido:         phi3:medium                                               ║
+║                                                                               ║
+║  CONFIGURAÇÕES DO AGENTE                                                      ║
+║  ─────────────────────────                                                    ║
+║  • Temperature:  0.3 (factual) → 0.7 (equilibrado) → 1.2 (criativo)         ║
+║  • Max Tokens:   1024 (curto) → 4096 (médio) → 8192 (longo)                 ║
+║  • Context:      4096 (padrão) → 8192 → 32768 (modelo permitindo)           ║
+║                                                                               ║
+║  COMANDOS ÚTEIS                                                               ║
+║  ──────────────                                                               ║
+║  ollama pull llama3.1:8b                                                     ║
+║  ollama list                                                                 ║
+║  ollama ps                                                                   ║
+║  ollama stop llama3.1:8b                                                     ║
+║  curl http://localhost:11434/api/tags                                        ║
+║                                                                               ║
+║  BACKUP                                                                       ║
+║  ──────                                                                       ║
+║  tar -czf backup_$(date +%Y%m%d).tar.gz ./data/hermes.db ./.env ./plugins/  ║
+║                                                                               ║
+║  API REST                                                                     ║
+║  ───────                                                                      ║
+║  POST /api/v1/chat        → Enviar mensagem                                   ║
+║  GET  /api/v1/agents      → Listar agentes                                    ║
+║  GET  /api/v1/models      → Listar modelos                                    ║
+║  GET  /api/system/status  → Status do sistema                                 ║
+║                                                                               ║
+╚═══════════════════════════════════════════════════════════════════════════════╝</code></pre>
+</div>
+
+<div class="footer-note">
+Documentação gerada em 12 de Junho de 2026 — Versão 2.1.0<br>
+Hermes Agent — Manual Técnico Completo
+</div>
+
+</div>
+</body>
+</html>
